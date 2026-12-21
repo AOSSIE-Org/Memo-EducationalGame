@@ -1,4 +1,4 @@
-# Contributing to Memo
+# Contributing to TODO: Project Name
 
 ⭐ First off, thank you for considering contributing to this project! ⭐
 
@@ -77,10 +77,7 @@ What we expect:
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) 20 or newer (with npm)
-- Git
-- A modern browser (Chrome, Edge, Firefox or Safari) to try the app
-- No accounts, API keys or environment variables are needed: the app is fully local
+TODO: List prerequisites specific to your project
 
 ### Setup
 
@@ -91,13 +88,13 @@ What we expect:
 
 2. **Clone Your Fork**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/Memo-EducationalGame.git
-   cd Memo-EducationalGame
+   git clone https://github.com/YOUR_USERNAME/TODO.git
+   cd TODO
    ```
 
 3. **Add Upstream Remote**
    ```bash
-   git remote add upstream https://github.com/AOSSIE-Org/Memo-EducationalGame.git
+   git remote add upstream https://github.com/AOSSIE-Org/TODO.git
    ```
 
 4. **Install Dependencies**
@@ -133,24 +130,13 @@ git checkout -b fix/your-bug-fix
 
 ### 3. Test Your Changes
 
-Before opening a PR, make sure all of these pass:
+TODO: Add project-specific testing instructions
 
 ```bash
-npm run check   # Svelte + TypeScript type checking
-npm test        # unit tests (Vitest): selection algorithm, streaks, IndexedDB layer
-npm run build   # production build, including the PWA service worker
+npm test
+# or
+npm run lint
 ```
-
-Then try your change in the browser with `npm run dev` (or `npm run build && npm run preview` to test the PWA/offline behaviour):
-
-- Check the page **never scrolls** at desktop sizes (e.g. 1280×720) and on a phone in landscape (e.g. 844×390). Use your browser's device toolbar.
-- Check both **light and dark** mode.
-- Check all three difficulty levels (3, 6 and 9 options).
-- If you change what is saved (the IndexedDB data in `src/lib/db.ts`, the player files or backups in `src/lib/transfer.ts`), players must never lose their progress:
-  1. First record a fixture of the **current** version in `src/lib/fixtures/` (`export-v<N>.json`, `backup-v<N>.json`, `cardset-v<N>.json`; database versions are tested in `src/lib/db.test.ts`), ideally from the deployed app: play a little, then copy what DevTools → Application → IndexedDB shows, or a downloaded file.
-  2. Bump the version, add a migration (`upgrade()` in `db.ts`, or the import in `transfer.ts`) and document the new version in the comment above it.
-  3. Older files and databases must keep loading: `npm test` (`src/lib/compat.test.ts`) opens every fixture with the new code, and fails if a version has no fixture.
-  4. Never remove or rename a saved field without migrating it; prefer adding fields with defaults (`src/lib/users.ts`).
 
 ### 4. Commit Your Changes
 
@@ -246,14 +232,7 @@ Steps to test the changes
 
 ## 📝 Code Style Guidelines
 
-- The UI is for young children: prefer **icons over text**, keep text to a minimum, and give every icon-only button an `aria-label` and a `title`.
-- Use the AOSSIE brand: colours from the CSS variables in `src/app.css` (Golden Wallet `#FFCD00`, Baggy Green `#00843D`, `#121212`, `#FFFFFF`, `#7A7A7A`) and the Inter font. Do not hard-code new colours when a token exists.
-- Use Svelte 5 runes (`$state`, `$derived`, `$props`, `$effect`). Shared state lives in `src/lib/app.svelte.ts`.
-- Keep game logic in plain, testable TypeScript modules under `src/lib/` and add tests next to them (`*.test.ts`).
-- The app must stay **purely local**: no network requests at runtime, no analytics, no external fonts or CDNs.
-- Do not edit generated content by hand: change and re-run the scripts instead — `npm run build-shapes` (`public/cards/shapes/`, drawn by `src/lib/shapes.ts`), `npm run build-capitals` (`public/cards/capitals/`, from Flag Quiz's photos) and `npm run build-credits` (`public/credits.html`, `public/credits-i18n/`).
-- Built-in card sets are in `src/lib/sets.ts`: a set is a name, topics and cards (picture + description), and every text must exist in every language (`src/locales/<lang>.ts`, and for the shapes `src/locales/shapes/<lang>.json`). `npm test` checks that.
-- Every photo must be freely licensed and credited: keep the author, licence and source of each one (the capitals script does this for Wikimedia Commons).
+TODO: Add project-specific code style guidelines
 
 ### General Guidelines
 
@@ -556,4 +535,4 @@ If you encounter issues not covered here:
 - Ask in Discord 
 - Tag maintainers if your PR is unattended for 1-2 weeks on discord
 
-Thank you for contributing to Memo! Your efforts help make this project better for everyone. 🚀
+Thank you for contributing to TODO! Your efforts help make this project better for everyone. 🚀
